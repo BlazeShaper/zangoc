@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.exe binary
+*.bin binary
+*.mp3 binary
+*.woff2 binary

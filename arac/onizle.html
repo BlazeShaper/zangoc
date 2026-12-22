@@ -1,0 +1,12 @@
+<!DOCTYPE html><body style="margin:0;background:#222"><script type="module">
+import * as THREE from '/web/kitap/three.module.min.js';import {M,modelleriYukle,boyaMalzemesi} from '/web/js/modeller.js';
+const q=new URLSearchParams(location.search);await modelleriYukle(null,q.get('f'));let ad=(q.get('ad')||Object.keys(M).join(',')).split(',').filter(a=>M[a]);
+const kol=+q.get('kol')||6,hz=+q.get('h')||300,sat=Math.ceil(ad.length/kol);const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(kol*hz,sat*hz);document.body.append(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.25;r.shadowMap.enabled=true;r.setScissorTest(true);
+ad.forEach((a,i)=>{const s=new THREE.Scene();s.background=new THREE.Color(0x3a3734);const m=new THREE.Mesh(M[a],boyaMalzemesi());m.castShadow=m.receiveShadow=true;const p=new THREE.Group();p.add(m);s.add(p);p.rotation.y=(+q.get('don')||25)/57.3;
+const bs=M[a].boundingSphere;const z=new THREE.Mesh(new THREE.CircleGeometry(bs.radius*3,40),new THREE.MeshStandardMaterial({color:0x4a4540}));z.rotation.x=-Math.PI/2;z.position.y=M[a].boundingBox.min.y;z.receiveShadow=true;s.add(z);
+s.add(new THREE.HemisphereLight(0xb9c4d8,0x4a3c30,1.3));const d=new THREE.DirectionalLight(0xffe2b8,3.2);d.position.set(3,5,4).multiplyScalar(bs.radius);d.castShadow=true;d.shadow.mapSize.set(1024,1024);const c=d.shadow.camera;c.left=c.bottom=-bs.radius*1.5;c.right=c.top=bs.radius*1.5;c.far=bs.radius*20;d.shadow.normalBias=.01;s.add(d);const b=new THREE.DirectionalLight(0x6f8fd0,1.6);b.position.set(-4,3,-4);s.add(b);
+const cam=new THREE.PerspectiveCamera(28,1,.01,100);const y=bs.center;cam.position.set(y.x,y.y+bs.radius*1.6,y.z+bs.radius*3.9);cam.lookAt(y.x,y.y,y.z);
+const x=(i%kol)*hz,yy=(sat-1-Math.floor(i/kol))*hz;r.setViewport(x,yy,hz,hz);r.setScissor(x,yy,hz,hz);r.render(s,cam);
+const e=document.createElement('div');e.textContent=a;e.style.cssText=`position:absolute;left:${x+6}px;top:${Math.floor(i/kol)*hz+4}px;color:#fff;font:13px sans-serif`;document.body.append(e);});
+document.title='hazir';</script>

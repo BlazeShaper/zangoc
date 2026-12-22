@@ -1,0 +1,3 @@
+const P=process.argv[2]||7781,u=`ws://127.0.0.1:${P}/ws`;const ac=(pid,ad)=>new Promise(r=>{const w=new WebSocket(u);w.m=[];w.onmessage=e=>w.m.push(e.data);w.onopen=()=>{w.send(`J|TEST1|${pid}|${ad}`);setTimeout(()=>r(w),250)}});
+const a=await ac('aaaa1','Uğur'),b=await ac('bbbb2','Ayşe');a.send('B|'+JSON.stringify({x:'ş'.repeat(90000)}));b.send('T|aaaa1|{"k":"is"}');a.send('K|{"v":1}');await new Promise(r=>setTimeout(r,400));
+console.log('a',a.m.map(x=>x.slice(0,90)),'b',b.m.map(x=>x.slice(0,60)+' '+x.length));a.close();await new Promise(r=>setTimeout(r,300));console.log('kurucu devri',b.m.at(-1));const c=await ac('cccc3','C');console.log(c.m);process.exit()

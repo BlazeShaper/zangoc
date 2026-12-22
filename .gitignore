@@ -1,0 +1,8 @@
+kayitlar/
+arac/cloudflared.*
+motor/obj/
+motor/demirhane
+ses/ses
+ses/wav/
+sunucu/sunucu_linux
+__pycache__/

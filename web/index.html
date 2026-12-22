@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Zangoç</title>
+<meta name="claude:search" content="Zangoç: 1-6 kişilik, Türkçe, karanlık folk-fantazi masa oyunu. Oyuncular altıgen diorama tahtada minyatür piyonlarını yürütür, d20 atar, yol olaylarıyla ve yan görevlerle karşılaşır, canavarlarla savaşır ve Çan'ı susturmaya çalışır. Co-op, sıra beklemeden oynanan rol yapma kutu oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./kitap/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="tahta" tabindex="0" aria-label="Oyun tahtası"></canvas>
+<div id="etiketler" aria-hidden="true"></div>
+<div id="yukle"><h1>Zangoç</h1><p id="yukleYazi">Minyatürler masaya diziliyor</p><div class="cubuk"><i id="yukleC"></i></div></div>
+
+<main id="giris" hidden>
+  <h1>Zangoç</h1>
+  <p class="alt">Çan on iki kere vurursa o iner. Bu gece ilk vuruşu duydunuz.</p>
+  <div id="girisIc"></div>
+</main>
+
+<section id="lobi" hidden aria-label="Lobi"></section>
+
+<div id="hud" hidden>
+  <header id="ust"><div id="can"></div><div id="sira" aria-label="Oyun sırası"></div></header>
+  <aside id="ekip" aria-label="Ekip"></aside>
+  <aside id="gorevler" aria-label="Görevler"></aside>
+  <nav id="dugmeler">
+    <button id="bDavet">Davet et</button><button id="bAtlas">Atlas <kbd>M</kbd></button><button id="bCanta">Çanta <kbd>I</kbd></button><button id="bAyar" aria-label="Ayarlar">Ayarlar</button>
+  </nav>
+  <div id="kayitlar"><div id="gunluk" role="log"></div><form id="sohbet"><input id="soz" maxlength="140" placeholder="Ekibe yaz (T)" aria-label="Ekibe yaz" autocomplete="off"></form></div>
+  <div id="oneri" aria-live="polite" hidden></div>
+  <button id="ok" hidden><svg viewBox="0 0 24 24"><path d="M3 9h10V4l9 8-9 8v-5H3z"/></svg><span></span></button>
+  <footer id="alt"></footer>
+  <div id="ipucu"></div>
+</div>
+<div id="sonucZar" aria-live="polite"></div>
+<div id="siraYazi" aria-live="polite"></div>
+<div id="buyukYazi" aria-live="polite"></div>
+<div id="kart" hidden></div>
+<div id="pencere" hidden></div>
+<div id="bildirim" aria-live="polite"></div>
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>
